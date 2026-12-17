@@ -1,0 +1,57 @@
+* ascii {
+    * code_aux(c, n) {
+        if n > 126:
+            return -1
+
+        if c == ("%c" % n):
+            return n
+
+        return code_aux(c, n + 1)
+    }
+
+    * code(c) {
+        return code_aux(c, 32)
+    }
+    expose("code")
+
+    * char(n) {
+        if n < 32 || n > 126:
+            return ""
+
+        return "%c" % n
+    }
+    expose("char")
+
+    * is_digit(c) {
+        l!n = code(c)
+        return l!n >= 48 && l!n <= 57
+    }
+    expose("is_digit")
+
+    * is_upper(c) {
+        l!n = code(c)
+        return l!n >= 65 && l!n <= 90
+    }
+    expose("is_upper")
+
+    * is_lower(c) {
+        l!n = code(c)
+        return l!n >= 97 && l!n <= 122
+    }
+    expose("is_lower")
+
+    * is_alpha(c) {
+        return is_upper(c) || is_lower(c)
+    }
+    expose("is_alpha")
+
+    * is_printable(c) {
+        l!n = code(c)
+        return l!n >= 32 && l!n <= 126
+    }
+    expose("is_printable")
+}
+
+ascii main() {
+  return ascii.char(33)
+}
