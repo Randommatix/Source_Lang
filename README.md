@@ -530,6 +530,48 @@ Pop: 30
 Top: 20
 ```
 
+### 12.5. Biblioteca `ascii`
+
+Proporciona operaciones para trabajar con caracteres ASCII, incluyendo conversión de caracteres a códigos numéricos, conversión de códigos a caracteres y clasificación de caracteres.
+
+**Funciones expuestas:**
+
+| Función | Descripción |
+|---|---|
+| `code(c)` | Devuelve el código ASCII del carácter `c`. |
+| `char(n)` | Devuelve el carácter correspondiente al código ASCII `n`. |
+| `is_digit(c)` | Comprueba si `c` es un dígito numérico (`0-9`). |
+| `is_upper(c)` | Comprueba si `c` es una letra mayúscula (`A-Z`). |
+| `is_lower(c)` | Comprueba si `c` es una letra minúscula (`a-z`). |
+| `is_alpha(c)` | Comprueba si `c` es una letra (`A-Z` o `a-z`). |
+| `is_printable(c)` | Comprueba si `c` es un carácter ASCII imprimible. |
+
+**Rango de caracteres:**
+
+La biblioteca trabaja con el rango ASCII imprimible, desde `32` hasta `126`.
+
+- `32-47`: Espacio y símbolos.
+- `48-57`: Dígitos numéricos.
+- `58-64`: Símbolos.
+- `65-90`: Letras mayúsculas.
+- `91-96`: Símbolos.
+- `97-122`: Letras minúsculas.
+- `123-126`: Símbolos.
+
+Los códigos fuera del rango admitido no producen un carácter válido mediante `char(n)`.
+
+**Ejemplo de uso:**
+
+```c
+#!import ascii
+
+ascii main() {
+  return ascii.char(33)
+}
+```
+
+Este programa devuelve `"!"`, el carácter correspondiente al código ASCII `33`.
+
 ---
 
 ## 13. Ejemplo completo
