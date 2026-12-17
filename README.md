@@ -88,6 +88,7 @@ Se declara utilizando `*`, el nombre de la fuente y un bloque entre llaves.
 
 ```c
 * calculadora {
+    // Esto es una fuente
     valor = 10
 
     * duplicar() {
@@ -150,6 +151,7 @@ Las variables locales pertenecen a una invocación de función.
 
 ```c
 * incrementar() {
+    // Variables locales
     l!contador = 0
     l!contador = l!contador + 1
     return l!contador
@@ -187,6 +189,7 @@ Los distintos ámbitos permiten utilizar el mismo nombre sin que las variables s
 
 ```c
 * ejemplo() {
+    // Todas son distintas
     valor = 10
     l!valor = 20
     o!valor = 30
@@ -274,7 +277,7 @@ Actualmente, el parser reconoce `if` y `elif`; no implementa una rama `else`.
 | `-` | Resta |
 | `*` | Multiplicación |
 | `/` | División |
-| `%` | Módulo |
+| `%` | Módulo / Formateo de String |
 
 ### Comparación
 
@@ -339,7 +342,7 @@ Source permite importar otros archivos mediante la directiva `#!import`.
 ```c
 #!import "herramientas.src"
 
-* main() {
+herramientas main() {
     return calcular()
 }
 ```
